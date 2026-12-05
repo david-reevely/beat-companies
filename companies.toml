@@ -2252,3 +2252,18 @@ match = [
 searches = [
     { term = "ARCANUS", type = "contains" },
 ]
+
+[[company]]
+id = "biossil"
+name = "Biossil"
+beats = [
+    "health",
+]
+match = [
+    "Biossil",
+]
+
+[company.courts]
+searches = [
+    { term = "BIOSSIL", type = "contains" },
+]
