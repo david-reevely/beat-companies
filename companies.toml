@@ -337,6 +337,11 @@ terms = [
     "One Nine",
 ]
 
+[company.google_news]
+search = [
+    "One9",
+]
+
 [company.courts]
 searches = [
     { term = "One9", type = "contains" },
@@ -401,6 +406,7 @@ name = "TKMS"
 beats = [
     "defence",
 ]
+canada_gate = true
 match = [
     "ThyssenKrupp Marine",
     "TKMS",
@@ -437,6 +443,11 @@ terms = [
     "Hanwha Systems",
 ]
 url = "https://www.newswire.ca/news/hanwha-ocean/"
+
+[company.google_news]
+search = [
+    "Hanwha Ocean",
+]
 
 [company.courts]
 searches = [
@@ -1960,6 +1971,7 @@ beats = [
 private = false
 tools = [
     "courts",
+    "google_news",
 ]
 
 [company.courts]
@@ -2171,6 +2183,11 @@ match = [
     "Galaxia",
 ]
 
+[company.google_news]
+search = [
+    "Galaxia Mission Systems",
+]
+
 [company.courts]
 searches = [
     { term = "GALAXIA", type = "contains" },
@@ -2266,4 +2283,22 @@ match = [
 [company.courts]
 searches = [
     { term = "BIOSSIL", type = "contains" },
+]
+
+[[company]]
+id = "marconi"
+name = "Marconi"
+beats = [
+    "defence",
+]
+# Common name: google-news-roundup also requires a defence/military word AND a
+# Canadian signal in the story (CONTEXT_REQUIRED in google_news_roundup.py).
+match = [
+    "Marconi",
+]
+
+[company.google_news]
+search = [
+    "Marconi Canada military communications",
+    "Marconi defence Canada",
 ]
