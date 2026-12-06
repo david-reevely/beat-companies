@@ -1792,8 +1792,9 @@ beats = [
 ]
 
 [company.news_release]
-source = ["site"]
-url = "https://www.nordspace.com/news"
+source = ["einpresswire"]
+verified = 2026-12-06
+note = "Releases on EIN Presswire; nordspace.com/news can't be scraped"
 
 [company.courts]
 searches = [
