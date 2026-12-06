@@ -2302,3 +2302,65 @@ search = [
     "Marconi Canada military communications",
     "Marconi defence Canada",
 ]
+
+[[company]]
+id = "1password"
+name = "1Password"
+beats = [
+    "cybersecurity",
+]
+match = [
+    "1Password",
+    "OnePassword",
+]
+
+[company.courts]
+searches = [
+    { term = "1PASSWORD", type = "contains" },
+    { term = "AGILEBITS", type = "contains" },
+]
+
+[[company]]
+id = "pointclickcare"
+name = "PointClickCare"
+beats = [
+    "health",
+]
+match = [
+    "PointClickCare",
+]
+
+[company.courts]
+searches = [
+    { term = "POINTCLICKCARE", type = "contains" },
+]
+
+[[company]]
+id = "applyboard"
+name = "ApplyBoard"
+beats = [
+    "research",
+]
+match = [
+    "ApplyBoard",
+]
+
+[company.courts]
+searches = [
+    { term = "APPLYBOARD", type = "contains" },
+]
+
+[[company]]
+id = "trulioo"
+name = "Trulioo"
+beats = [
+    "cybersecurity",
+]
+match = [
+    "Trulioo",
+]
+
+[company.courts]
+searches = [
+    { term = "TRULIOO", type = "contains" },
+]
