@@ -1214,6 +1214,12 @@ match = [
     "Aramis Biotechnologies",
 ]
 
+[company.news_release]
+source = ["site"]
+url = "https://aramisbiotechnologies.com/en/a-propos/nouvelles/"
+verified = 2026-12-06
+note = "Releases are dated drawers on the news page; the RSS feed is unused"
+
 [[company]]
 id = "aspartes"
 name = "Aspartes"
@@ -2377,8 +2383,10 @@ tools = [
 ]
 
 [company.news_release]
-source = ["none"]
+source = ["site"]
+site_search = "site:porthalifax.ca"
 verified = 2026-12-06
+note = "porthalifax.ca/media-centre/ is behind a Cloudflare challenge"
 terms = [
     "Halifax Port Authority",
     "Port of Halifax",
@@ -2604,9 +2612,9 @@ searches = [
 ]
 
 [company.news_release]
-source = ["cnw"]
+source = ["none"]
 verified = 2026-12-06
-note = "Sporadic CNW releases; slug not found"
+note = "No news page; occasional CNW releases are caught by the CNW latest-list catch-all"
 
 [[company]]
 id = "biossil"
