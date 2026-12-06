@@ -486,12 +486,14 @@ match = [
 
 [company.news_release]
 source = ["site"]
+verified = 2026-12-06
+note = "Releases are dated cards on team212cd.ca/news/; partner releases on CNW are caught by the catch-all"
 terms = [
     "ThyssenKrupp Marine",
     "TKMS",
     "Team 212CD",
 ]
-url = "https://team212cd.ca/"
+url = "https://team212cd.ca/news/"
 
 [company.courts]
 searches = [
@@ -1254,12 +1256,13 @@ match = [
 ]
 
 [company.news_release]
-source = ["site"]
+source = ["none"]
+verified = 2026-12-06
+note = "Rare releases on a Wix page (about one a year); google_news covers it"
 terms = [
     "Vena Medical",
     "venamed",
 ]
-url = "https://www.venamed.ca/news-updates"
 
 [company.courts]
 searches = [
@@ -2228,8 +2231,9 @@ beats = [
 ]
 
 [company.news_release]
-source = ["site"]
-url = "https://grengine.com/news/"
+source = ["none"]
+verified = 2026-12-06
+note = "Feed dead since 2023, page undated, one CNW release (2023); google_news covers it"
 
 [[company]]
 id = "stellarex"
