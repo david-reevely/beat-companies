@@ -69,8 +69,10 @@ beats = [
 ]
 
 [company.news_release]
-source = ["site"]
+source = ["newsfile", "site"]
+verified = 2026-12-06
 feed = "https://www.plurilock.com/feed/"
+note = "Feed is the blog; releases go to Newsfile. Being acquired by Quantum eMotion (approved Nov 2026)"
 
 [company.courts]
 searches = [
@@ -248,6 +250,7 @@ match = [
 
 [company.news_release]
 source = ["globenewswire"]
+verified = 2026-12-06
 # Site feed gone (404) by Nov 2026; Kraken issues everything via GlobeNewswire
 feed = "https://www.globenewswire.com/rssfeed/organization/wLMB1hazNvjK0EgmwQNZfg=="
 
@@ -508,6 +511,7 @@ match = [
 
 [company.news_release]
 source = ["cnw"]
+verified = 2026-12-06
 cnw = "hanwha-ocean"
 terms = [
     "Hanwha Ocean",
@@ -537,6 +541,7 @@ match = [
 
 [company.news_release]
 source = ["globenewswire"]
+verified = 2026-12-06
 display = "Calian Group"
 terms = [
     "Calian Group",
@@ -563,6 +568,7 @@ match = [
 
 [company.news_release]
 source = ["cnw"]
+verified = 2026-12-06
 cnw = "cae-inc."
 display = "CAE"
 terms = [
@@ -620,7 +626,10 @@ match = [
 
 [company.news_release]
 source = ["site"]
-url = "https://magellan.aero/media/press-releases/"
+verified = 2026-12-06
+feed = "https://magellan.aero/feed/"
+site_search = 'site:magellan.aero -"Job Details"'
+note = "Press-release page is undated to the scraper; feed lags, search catches earnings releases"
 
 [company.courts]
 searches = [
@@ -639,6 +648,7 @@ match = [
 
 [company.news_release]
 source = ["cnw"]
+verified = 2026-12-06
 cnw = "5n-plus-inc"
 terms = [
     "5N Plus",
@@ -919,6 +929,7 @@ beats = [
 
 [company.news_release]
 source = ["site"]
+verified = 2026-12-06
 feed = "https://generalfusion.com/feed/"
 
 [company.courts]
@@ -1315,6 +1326,7 @@ match = [
 
 [company.news_release]
 source = ["site"]
+verified = 2026-12-06
 terms = [
     "Maple Health",
     "Maple Corp",
@@ -1693,10 +1705,11 @@ beats = [
 
 [company.news_release]
 source = ["site"]
+verified = 2026-12-06
 terms = [
     "Canadensys Aerospace",
 ]
-url = "https://www.canadensys.com/news-releases/"
+feed = "https://www.canadensys.com/feed/"
 
 [company.courts]
 searches = [
@@ -1863,8 +1876,9 @@ match = [
 ]
 
 [company.news_release]
-source = ["cnw"]
-cnw = "earthdaily-analytics"
+source = ["globenewswire"]
+verified = 2026-12-06
+note = "Left CNW after June 2025; GlobeNewswire since"
 display = "EarthDaily"
 terms = [
     "EarthDaily Analytics",
@@ -1891,7 +1905,8 @@ beats = [
 
 [company.news_release]
 source = ["site"]
-url = "https://nordquantique.ca/en/news/"
+verified = 2026-12-06
+feed = "https://www.nordquantique.com/feed/"
 
 [company.courts]
 searches = [
@@ -1910,6 +1925,7 @@ match = [
 
 [company.news_release]
 source = ["site"]
+verified = 2026-12-06
 terms = [
     "Photonic Inc",
     "Photonic",
@@ -2223,7 +2239,8 @@ beats = [
 
 [company.news_release]
 source = ["site"]
-url = "https://stellarex.energy/"
+verified = 2026-12-06
+feed = "https://stellarex.energy/feed/"
 
 [[company]]
 id = "invest-ottawa"
@@ -2239,6 +2256,7 @@ tools = [
 
 [company.news_release]
 source = ["site"]
+verified = 2026-12-06
 sector = "Ottawa / Research"
 terms = [
     "Invest Ottawa",
