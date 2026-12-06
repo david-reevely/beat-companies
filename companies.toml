@@ -514,7 +514,6 @@ terms = [
     "Hanwha Defence",
     "Hanwha Systems",
 ]
-url = "https://www.newswire.ca/news/hanwha-ocean/"
 
 [company.google_news]
 search = [
@@ -571,7 +570,6 @@ terms = [
     "CAE Defense",
     "SkyAlyne",
 ]
-url = "https://www.newswire.ca/news/cae-inc./"
 
 [company.google_news]
 search = [
@@ -646,7 +644,6 @@ terms = [
     "5N Plus",
     "5NPluS",
 ]
-url = "https://www.newswire.ca/news/5n-plus-inc/"
 
 [company.courts]
 searches = [
@@ -1867,7 +1864,6 @@ terms = [
     "EarthDaily Analytics",
     "EarthDaily",
 ]
-url = "https://www.newswire.ca/news/earthdaily-analytics/"
 
 [company.google_news]
 display = "EarthDaily Analytics"
