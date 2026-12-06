@@ -111,7 +111,8 @@ match = [
 [company.news_release]
 source = ["site"]
 verified = 2026-12-06
-note = "canada.newsroom.ibm.com (Cision, may have RSS)"
+note = "Cision newsroom RSS"
+feed = "https://canada.newsroom.ibm.com/press-releases?pagetemplate=rss"
 terms = [
     "IBM Canada",
     "IBM Watson",
@@ -1129,8 +1130,9 @@ match = [
 [company.news_release]
 source = ["cnw", "site"]
 cnw = "sanofi"
+feed = "https://sanoficanada.mediaroom.com/news-releases?pagetemplate=rss"
 verified = 2026-12-06
-note = "CNW slug is mixed global/Canada. Canada newsroom: sanoficanada.mediaroom.com (Cision, may have RSS)"
+note = "CNW slug is mixed global/Canada. Canada newsroom RSS in feed"
 display = "Sanofi Canada"
 terms = [
     "Sanofi Canada",
