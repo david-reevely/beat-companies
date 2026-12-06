@@ -4,10 +4,10 @@ One master roster for the four company-driven beat monitors. Add a company
 once in `companies.toml`; every tool sees it on its next run.
 
 ## What's here
-- `companies.toml` — the single source of truth (96 records). Hand-edit this.
+- `companies.toml` — the single source of truth (113 records). Hand-edit this.
 - `beat_companies/` — loader that projects the master into each tool's shape.
 - `pyproject.toml` — lets you `pip install -e` it into each tool's venv.
-- `snippets/` — the exact edit for each of the four tools.
+- `beat_companies/check.py` — `python -m beat_companies.check` coverage report.
 
 ## The model
 The master holds **identity + attributes** (id, canonical name, beats,
@@ -66,6 +66,33 @@ Append one block to companies.toml:
 
 Distinctive names need nothing else. Common-word names want a `match` override
 (qualified name or legal entities) to avoid false positives.
+
+If the company is in news_release (the default), also record where it
+actually publishes releases. Without this, the news-release monitor may never
+see it:
+
+    [company.news_release]
+    source   = ["cnw"]              # one or more of the values below
+    cnw      = "acme-robotics-inc"  # newswire.ca/news/<slug>/, if source has cnw
+    verified = 2026-12-06           # date you checked
+    note     = "optional free text"
+
+`source` values: `cnw`, `globenewswire`, `businesswire`, `prnewswire`,
+`newsfile`, `einpresswire`, `site` (needs `url` or `feed`), and `none`.
+`none` is a deliberate verdict: the company issues no releases, so
+google_news mentions are its coverage. A missing `source` means nobody has
+checked it.
+
+Check coverage after an edit:
+
+    python -m beat_companies.check
+
+It lists companies with no source, `none` companies that google_news doesn't
+watch, `site` without a url, `cnw` without a slug, and checks older than 180
+days. `for_tool("news_release")` also prints a one-line summary of the serious
+gaps to stderr, so they show up in the tool's cron.log. It never raises.
+`for_tool("news_release")` now also returns `source` (a list), plus `cnw` and
+`verified` when set. The other three projections are unchanged.
 
 ## Notes / things that changed behaviour
 - OPG was double-listed in news-release (Nuclear + Energy). It's now one record

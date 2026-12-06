@@ -73,6 +73,82 @@ def _in(tool: str, c: dict) -> bool:
     return tool in c.get("tools", ALL_TOOLS)
 
 
+# ── news_release source channels ─────────────────────────────────────────────
+# [company.news_release].source lists where a company actually publishes
+# releases. "none" is a deliberate verdict (no release channel; mentions are
+# google_news's job). A missing source means nobody has checked.
+SOURCES = ("cnw", "globenewswire", "businesswire", "prnewswire", "newsfile",
+           "einpresswire", "site", "none")
+STALE_DAYS = 180
+
+
+def _source_list(nr: dict) -> list[str]:
+    s = nr.get("source", [])
+    return [s] if isinstance(s, str) else list(s)
+
+
+def check(today=None) -> dict[str, list[str]]:
+    """Audit news_release source coverage. Never raises.
+
+    Returns {problem: [company names]} for:
+      no_source        - source not set (unchecked; may be unmonitored)
+      bad_source       - unknown source value
+      site_no_url      - source "site" but no url/feed to fetch
+      cnw_no_slug      - source "cnw" but no cnw slug
+      none_unwatched   - source "none" and not in google_news: nothing watches it
+      stale            - verified more than STALE_DAYS ago
+      never_verified   - source set but no verified date
+    """
+    import datetime as _dt
+    today = today or _dt.date.today()
+    probs: dict[str, list[str]] = {k: [] for k in (
+        "no_source", "bad_source", "site_no_url", "cnw_no_slug",
+        "none_unwatched", "stale", "never_verified")}
+    for c in companies():
+        if not _in("news_release", c):
+            continue
+        nr = c.get("news_release", {})
+        name = nr.get("display", c["name"])
+        src = _source_list(nr)
+        if not src:
+            probs["no_source"].append(name)
+            continue
+        if any(s not in SOURCES for s in src):
+            probs["bad_source"].append(name)
+        if "site" in src and not (nr.get("url") or nr.get("feed")):
+            probs["site_no_url"].append(name)
+        if "cnw" in src and not nr.get("cnw"):
+            probs["cnw_no_slug"].append(name)
+        if "none" in src and not _in("google_news", c):
+            probs["none_unwatched"].append(name)
+        v = nr.get("verified")
+        if v is None:
+            probs["never_verified"].append(name)
+        elif (today - v).days > STALE_DAYS:
+            probs["stale"].append(name)
+    return probs
+
+
+_warned = False
+
+
+def _warn_once() -> None:
+    """One stderr line per process when news_release coverage has gaps."""
+    global _warned
+    if _warned:
+        return
+    _warned = True
+    p = check()
+    parts = [f"{len(p[k])} {label}" for k, label in (
+        ("no_source", "with no source"),
+        ("none_unwatched", "with source=none and no google_news"),
+        ("bad_source", "with an unknown source")) if p[k]]
+    if parts:
+        import sys
+        print("beat_companies: news_release " + "; ".join(parts)
+              + " (run: python -m beat_companies.check)", file=sys.stderr)
+
+
 def for_tool(tool: str) -> list[dict]:
     if tool == "contracts":
         return [{"name": c["name"], "match": c["match"]}
@@ -110,7 +186,14 @@ def for_tool(tool: str) -> list[dict]:
                 rec["url"] = nr["url"]
             if "feed" in nr:
                 rec["feed"] = nr["feed"]
+            # Release-channel metadata (additive; older consumers ignore it).
+            rec["source"] = _source_list(nr)
+            if "cnw" in nr:
+                rec["cnw"] = nr["cnw"]
+            if "verified" in nr:
+                rec["verified"] = str(nr["verified"])
             out.append(rec)
+        _warn_once()
         return out
 
     if tool == "courts":

@@ -55,6 +55,11 @@ searches = [
     { term = "KYNDRYL", type = "contains" },
 ]
 
+[company.news_release]
+source = ["site"]
+verified = 2026-12-06
+note = "kyndryl.com/ca/en/about-us/news"
+
 [[company]]
 id = "plurilock"
 name = "Plurilock"
@@ -63,6 +68,7 @@ beats = [
 ]
 
 [company.news_release]
+source = ["site"]
 feed = "https://www.plurilock.com/feed/"
 
 [company.courts]
@@ -87,6 +93,11 @@ searches = [
     { term = "FIELD EFFECT SOFTWARE", type = "contains" },
 ]
 
+[company.news_release]
+source = ["cnw"]
+cnw = "field-effect"
+verified = 2026-12-06
+
 [[company]]
 id = "ibm-canada"
 name = "IBM Canada"
@@ -98,6 +109,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["site"]
+verified = 2026-12-06
+note = "canada.newsroom.ibm.com (Cision, may have RSS)"
 terms = [
     "IBM Canada",
     "IBM Watson",
@@ -125,6 +139,11 @@ searches = [
     { term = "MICROSOFT CANADA CO.", type = "exact" },
 ]
 
+[company.news_release]
+source = ["site"]
+verified = 2026-12-06
+note = "news.microsoft.com/en-ca"
+
 [[company]]
 id = "mondata"
 name = "Mondata"
@@ -136,6 +155,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["site"]
+verified = 2026-12-06
+url = "https://mondata.ai/en/resources/"
 terms = [
     "Mondata Inc.",
 ]
@@ -154,6 +176,9 @@ beats = [
 canada_gate = true
 
 [company.news_release]
+source = ["site"]
+verified = 2026-12-06
+note = "gdmissionsystems.ca/newsroom; gdlscanada.com"
 terms = [
     "General Dynamics Canada",
     "General Dynamics Mission Systems Canada",
@@ -176,6 +201,11 @@ searches = [
     { term = "Bombardier", type = "contains" },
 ]
 
+[company.news_release]
+source = ["globenewswire"]
+verified = 2026-12-06
+note = "GNW org 'Bombardier Inc'. CNW page stale since 2017"
+
 [[company]]
 id = "volatus"
 name = "Volatus Aerospace"
@@ -188,6 +218,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["globenewswire"]
+verified = 2026-12-06
+note = "Occasional CNW (financings)"
 display = "Volatus"
 terms = [
     "Volatus Aerospace",
@@ -210,6 +243,7 @@ match = [
 ]
 
 [company.news_release]
+source = ["globenewswire"]
 # Site feed gone (404) by Nov 2026; Kraken issues everything via GlobeNewswire
 feed = "https://www.globenewswire.com/rssfeed/organization/wLMB1hazNvjK0EgmwQNZfg=="
 
@@ -226,6 +260,9 @@ beats = [
 ]
 
 [company.news_release]
+source = ["cnw"]
+cnw = "seaspan-corporation"
+verified = 2026-12-06
 terms = [
     "Seaspan",
 ]
@@ -255,6 +292,11 @@ searches = [
     { term = "IRVING SHIPBUILDING", type = "contains" },
 ]
 
+[company.news_release]
+source = ["site"]
+verified = 2026-12-06
+note = "shipsforcanada.ca/our-stories; jdirving.com newsroom"
+
 [[company]]
 id = "davie"
 name = "Davie Shipbuilding"
@@ -267,6 +309,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["cnw"]
+cnw = "davie"
+verified = 2026-12-06
 display = "Davie Shipbuilding"
 terms = [
     "Davie",
@@ -298,6 +343,11 @@ searches = [
     { term = "DOMINION DYNAMICS INC.", type = "exact" },
 ]
 
+[company.news_release]
+source = ["cnw"]
+cnw = "dominion-dynamics"
+verified = 2026-12-06
+
 [[company]]
 id = "juno"
 name = "Juno"
@@ -310,6 +360,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["newsfile"]
+verified = 2026-12-06
+note = "Juno Industries Ltd. (TSXV: JUNO)"
 terms = [
     "Juno Defence",
     "Juno Inc",
@@ -332,6 +385,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["none"]
+verified = 2026-12-06
+note = "LinkedIn posts only"
 terms = [
     "One9",
     "One Nine",
@@ -359,6 +415,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["site"]
+verified = 2026-12-06
+note = "lockheedmartin.com/en-ca; parent news.lockheedmartin.com"
 display = "Lockheed Martin Canada"
 terms = [
     "Lockheed Martin Canada",
@@ -383,6 +442,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["site"]
+verified = 2026-12-06
+note = "saab.com (Sweden); Canada news mostly via GoC"
 display = "Saab Canada"
 terms = [
     "Saab Canada",
@@ -413,6 +475,7 @@ match = [
 ]
 
 [company.news_release]
+source = ["site"]
 terms = [
     "ThyssenKrupp Marine",
     "TKMS",
@@ -437,6 +500,8 @@ match = [
 ]
 
 [company.news_release]
+source = ["cnw"]
+cnw = "hanwha-ocean"
 terms = [
     "Hanwha Ocean",
     "Hanwha Defence",
@@ -465,6 +530,7 @@ match = [
 ]
 
 [company.news_release]
+source = ["globenewswire"]
 display = "Calian Group"
 terms = [
     "Calian Group",
@@ -490,6 +556,8 @@ match = [
 ]
 
 [company.news_release]
+source = ["cnw"]
+cnw = "cae-inc."
 display = "CAE"
 terms = [
     "CAE Inc",
@@ -522,6 +590,8 @@ match = [
 ]
 
 [company.news_release]
+source = ["none"]
+verified = 2026-12-06
 display = "BAE Systems Canada"
 terms = [
     "BAE Systems Canada",
@@ -544,6 +614,7 @@ match = [
 ]
 
 [company.news_release]
+source = ["site"]
 url = "https://magellan.aero/media/press-releases/"
 
 [company.courts]
@@ -562,6 +633,8 @@ match = [
 ]
 
 [company.news_release]
+source = ["cnw"]
+cnw = "5n-plus-inc"
 terms = [
     "5N Plus",
     "5NPluS",
@@ -585,6 +658,10 @@ searches = [
     { term = "TOP ACES", type = "contains" },
 ]
 
+[company.news_release]
+source = ["globenewswire"]
+verified = 2026-12-06
+
 [[company]]
 id = "landing-zones"
 name = "Landing Zones Canada"
@@ -600,6 +677,10 @@ searches = [
     { term = "LANDING ZONES CANADA INC.", type = "exact" },
 ]
 
+[company.news_release]
+source = ["none"]
+verified = 2026-12-06
+
 [[company]]
 id = "canadian-strategic-missions"
 name = "Canadian Strategic Missions"
@@ -612,6 +693,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["cnw"]
+cnw = "canadian-strategic-missions-corporation"
+verified = 2026-12-06
 terms = [
     "Canadian Strategic Missions Corporation",
     "CSMC",
@@ -634,6 +718,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["site"]
+verified = 2026-12-06
+note = "UK parent / ADS member news"
 terms = [
     "Marshall Land Systems",
     "Marshall Canada",
@@ -655,6 +742,8 @@ match = [
 ]
 
 [company.news_release]
+source = ["none"]
+verified = 2026-12-06
 terms = [
     "Shearwater Aerospace",
     "Shearwater Aerospatiale",
@@ -677,6 +766,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["cnw"]
+cnw = "atkinsrealis"
+verified = 2026-12-06
 terms = [
     "AtkinsRéalis",
     "AtkinsRealis",
@@ -707,6 +799,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["businesswire", "site"]
+verified = 2026-12-06
+note = "info.westinghousenuclear.com/en-ca/news-insights"
 terms = [
     "Westinghouse Electric Canada",
     "Westinghouse Canada",
@@ -734,6 +829,8 @@ match = [
 ]
 
 [company.news_release]
+source = ["none"]
+verified = 2026-12-06
 terms = [
     "GE Hitachi Nuclear",
     "GEH",
@@ -763,6 +860,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["site", "globenewswire"]
+verified = 2026-12-06
+note = "aecl.ca/news; big announcements via GNW"
 terms = [
     "Atomic Energy of Canada",
     "AECL",
@@ -790,6 +890,8 @@ match = [
 ]
 
 [company.news_release]
+source = ["businesswire"]
+verified = 2026-12-06
 display = "BWXT Canada"
 terms = [
     "BWX Technologies",
@@ -809,6 +911,7 @@ beats = [
 ]
 
 [company.news_release]
+source = ["site"]
 feed = "https://generalfusion.com/feed/"
 
 [company.courts]
@@ -830,6 +933,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["cnw"]
+cnw = "ontario-power-generation-inc"
+verified = 2026-12-06
 display = "OPG"
 terms = [
     "Ontario Power Generation",
@@ -859,6 +965,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["cnw"]
+cnw = "moltex-energy"
+verified = 2026-12-06
 terms = [
     "Moltex",
 ]
@@ -884,6 +993,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["businesswire", "globenewswire"]
+verified = 2026-12-06
+note = "Moved GNW to BW around May 2026; US dateline"
 terms = [
     "Terrestrial Energy",
     "IMSR",
@@ -906,6 +1018,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["none"]
+verified = 2026-12-06
+note = "Only parent's global wire"
 display = "Moderna Canada"
 terms = [
     "Moderna Canada",
@@ -933,6 +1048,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["cnw"]
+cnw = "pfizer-canada"
+verified = 2026-12-06
 display = "Pfizer Canada"
 terms = [
     "Pfizer Canada",
@@ -960,6 +1078,10 @@ searches = [
     { term = "ABCELLERA", type = "contains" },
 ]
 
+[company.news_release]
+source = ["businesswire"]
+verified = 2026-12-06
+
 [[company]]
 id = "gsk"
 name = "GSK"
@@ -973,6 +1095,8 @@ match = [
 ]
 
 [company.news_release]
+source = ["none"]
+verified = 2026-12-06
 display = "GSK Canada"
 terms = [
     "GSK Canada",
@@ -1003,6 +1127,10 @@ match = [
 ]
 
 [company.news_release]
+source = ["cnw", "site"]
+cnw = "sanofi"
+verified = 2026-12-06
+note = "CNW slug is mixed global/Canada. Canada newsroom: sanoficanada.mediaroom.com (Cision, may have RSS)"
 display = "Sanofi Canada"
 terms = [
     "Sanofi Canada",
@@ -1034,6 +1162,11 @@ searches = [
     { term = "ZYMEWORKS", type = "contains" },
 ]
 
+[company.news_release]
+source = ["globenewswire"]
+verified = 2026-12-06
+note = "GNW org 'Zymeworks Inc'"
+
 [[company]]
 id = "insilico"
 name = "Insilico Medicine"
@@ -1046,6 +1179,8 @@ match = [
 ]
 
 [company.news_release]
+source = ["prnewswire"]
+verified = 2026-12-06
 terms = [
     "Insilico Medicine",
     "Insilico",
@@ -1078,6 +1213,11 @@ beats = [
     "health",
 ]
 
+[company.news_release]
+source = ["none"]
+verified = 2026-12-06
+note = "Tiny startup, possibly fraudulent: watch mentions"
+
 [[company]]
 id = "vena-medical"
 name = "Vena Medical"
@@ -1089,6 +1229,7 @@ match = [
 ]
 
 [company.news_release]
+source = ["site"]
 terms = [
     "Vena Medical",
     "venamed",
@@ -1112,6 +1253,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["businesswire"]
+verified = 2026-12-06
+note = "Also news-releases.well.company"
 terms = [
     "Well Health Technologies",
     "WELL Health",
@@ -1133,6 +1277,16 @@ name = "CloudMD"
 beats = [
     "health",
 ]
+# Renamed Kii Health (2026); keep the old name for back-references.
+match = [
+    "CloudMD",
+    "Kii Health",
+]
+
+[company.news_release]
+source = ["none"]
+verified = 2026-12-06
+note = "Now Kii Health; no releases found"
 
 [[company]]
 id = "maple"
@@ -1146,6 +1300,7 @@ match = [
 ]
 
 [company.news_release]
+source = ["site"]
 terms = [
     "Maple Health",
     "Maple Corp",
@@ -1177,6 +1332,8 @@ match = [
 ]
 
 [company.news_release]
+source = ["businesswire"]
+verified = 2026-12-06
 display = "Teladoc Canada"
 terms = [
     "Teladoc Canada",
@@ -1198,6 +1355,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["site"]
+verified = 2026-12-06
+note = "Loblaw newsroom (loblaw.ca); left CNW 2025-11"
 terms = [
     "Shoppers Drug Mart",
     "Shoppers",
@@ -1224,6 +1384,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["prnewswire"]
+verified = 2026-12-06
+note = "BCE now on PR Newswire; CNW /news/bell/ stopped 2026-05"
 display = "Bell Canada"
 terms = [
     "Bell Canada",
@@ -1262,6 +1425,8 @@ match = [
 ]
 
 [company.news_release]
+source = ["globenewswire"]
+verified = 2026-12-06
 terms = [
     "Rogers Communications",
 ]
@@ -1296,6 +1461,10 @@ match = [
 ]
 
 [company.news_release]
+source = ["cnw"]
+cnw = "telus-communications-inc"
+verified = 2026-12-06
+note = "Also telus-corporation (dividends) and telus-health"
 terms = [
     "TELUS",
 ]
@@ -1327,6 +1496,10 @@ match = [
 ]
 
 [company.news_release]
+source = ["cnw"]
+cnw = "quebecor"
+verified = 2026-12-06
+note = "Files as parent Quebecor"
 terms = [
     "Videotron",
     "Vidéotron",
@@ -1351,6 +1524,9 @@ beats = [
 ]
 
 [company.news_release]
+source = ["site"]
+verified = 2026-12-06
+note = "iristel.com/news"
 terms = [
     "Iristel",
     "Ice Wireless",
@@ -1373,6 +1549,11 @@ searches = [
     { term = "Cogeco", type = "contains" },
 ]
 
+[company.news_release]
+source = ["cnw"]
+cnw = "cogeco-inc"
+verified = 2026-12-06
+
 [[company]]
 id = "ericsson"
 name = "Ericsson"
@@ -1385,6 +1566,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["cnw"]
+cnw = "ericsson-canada"
+verified = 2026-12-06
 display = "Ericsson Canada"
 terms = [
     "Ericsson Canada",
@@ -1412,6 +1596,8 @@ match = [
 ]
 
 [company.news_release]
+source = ["none"]
+verified = 2026-12-06
 display = "Nokia Canada"
 terms = [
     "Nokia Canada",
@@ -1439,6 +1625,8 @@ match = [
 ]
 
 [company.news_release]
+source = ["none"]
+verified = 2026-12-06
 display = "Huawei Canada"
 terms = [
     "Huawei Canada",
@@ -1475,6 +1663,11 @@ searches = [
     { term = "MDA", type = "contains" },
 ]
 
+[company.news_release]
+source = ["cnw"]
+cnw = "mda-space"
+verified = 2026-12-06
+
 [[company]]
 id = "canadensys"
 name = "Canadensys"
@@ -1483,6 +1676,7 @@ beats = [
 ]
 
 [company.news_release]
+source = ["site"]
 terms = [
     "Canadensys Aerospace",
 ]
@@ -1508,6 +1702,11 @@ searches = [
     { term = "KEPLER", type = "contains" },
 ]
 
+[company.news_release]
+source = ["site"]
+verified = 2026-12-06
+note = "kepler.space"
+
 [[company]]
 id = "mission-control"
 name = "Mission Control"
@@ -1519,6 +1718,8 @@ match = [
 ]
 
 [company.news_release]
+source = ["none"]
+verified = 2026-12-06
 terms = [
     "Mission Control Space Services",
 ]
@@ -1539,6 +1740,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["site"]
+verified = 2026-12-06
+note = "maritimelaunch.com/news; wire unclear"
 display = "Maritime Launch"
 terms = [
     "Maritime Launch Services",
@@ -1557,6 +1761,7 @@ beats = [
 ]
 
 [company.news_release]
+source = ["site"]
 url = "https://www.nordspace.com/news"
 
 [company.courts]
@@ -1576,6 +1781,8 @@ match = [
 ]
 
 [company.news_release]
+source = ["none"]
+verified = 2026-12-06
 display = "Canada Rocket Co"
 
 [company.courts]
@@ -1602,6 +1809,11 @@ searches = [
     { term = "Telesat", type = "contains" },
 ]
 
+[company.news_release]
+source = ["site"]
+verified = 2026-12-06
+note = "telesat.com/press; wire unclear"
+
 [[company]]
 id = "ghgsat"
 name = "GHGSat"
@@ -1613,6 +1825,12 @@ beats = [
 searches = [
     { term = "GHGSAT", type = "contains" },
 ]
+
+[company.news_release]
+source = ["cnw"]
+cnw = "ghgsat-inc"
+verified = 2026-12-06
+note = "Only one CNW release (2026-05); may mostly self-publish"
 
 [[company]]
 id = "earthdaily"
@@ -1626,6 +1844,8 @@ match = [
 ]
 
 [company.news_release]
+source = ["cnw"]
+cnw = "earthdaily-analytics"
 display = "EarthDaily"
 terms = [
     "EarthDaily Analytics",
@@ -1652,6 +1872,7 @@ beats = [
 ]
 
 [company.news_release]
+source = ["site"]
 url = "https://nordquantique.ca/en/news/"
 
 [company.courts]
@@ -1670,12 +1891,13 @@ match = [
 ]
 
 [company.news_release]
+source = ["site"]
 terms = [
     "Photonic Inc",
     "Photonic",
 ]
 # /news/ listing gone (404); releases now listed under News & Events. Site RSS is blog-only.
-url = "https://photonic.com/events/"
+url = "https://photonic.com/events/#news-releases"
 
 [company.google_news]
 search = [
@@ -1698,6 +1920,10 @@ match = [
 ]
 
 [company.news_release]
+source = ["cnw"]
+cnw = "xanadu"
+verified = 2026-12-06
+note = "Latest CNW 2026-06"
 terms = [
     "Xanadu Quantum",
     "Xanadu Technologies",
@@ -1727,6 +1953,10 @@ match = [
 ]
 
 [company.news_release]
+source = ["cnw"]
+cnw = "alto"
+verified = 2026-12-06
+note = "Slug is Alto (HSR); VIA Rail itself not checked"
 terms = [
     "VIA Rail",
     "Via HFR",
@@ -1762,6 +1992,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["globenewswire"]
+verified = 2026-12-06
+note = "CNW page stale since 2021"
 terms = [
     "Canadian National Railway",
     "CN Rail",
@@ -1792,6 +2025,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["cnw"]
+cnw = "cpkc"
+verified = 2026-12-06
 terms = [
     "CPKC",
     "Canadian Pacific Kansas City",
@@ -1825,6 +2061,11 @@ searches = [
     { term = "AIR CANADA", type = "exact" },
 ]
 
+[company.news_release]
+source = ["site"]
+verified = 2026-12-06
+note = "aircanada.com/media; left CNW 2025-10"
+
 [[company]]
 id = "westjet"
 name = "WestJet"
@@ -1842,6 +2083,11 @@ searches = [
     { term = "WESTJET", type = "exact" },
 ]
 
+[company.news_release]
+source = ["cnw"]
+cnw = "westjet"
+verified = 2026-12-06
+
 [[company]]
 id = "hydro-one"
 name = "Hydro One"
@@ -1858,6 +2104,11 @@ searches = [
     { term = "HYDRO ONE", type = "exact" },
 ]
 
+[company.news_release]
+source = ["cnw"]
+cnw = "hydro-one-inc"
+verified = 2026-12-06
+
 [[company]]
 id = "hydro-quebec"
 name = "Hydro-Québec"
@@ -1871,6 +2122,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["cnw"]
+cnw = "hydro-quebec"
+verified = 2026-12-06
 terms = [
     "Hydro-Québec",
     "Hydro-Quebec",
@@ -1900,6 +2154,9 @@ match = [
 ]
 
 [company.news_release]
+source = ["site"]
+verified = 2026-12-06
+note = "bchydro.com/news/press_centre/news_releases"
 terms = [
     "BC Hydro",
     "British Columbia Hydro",
@@ -1922,6 +2179,10 @@ beats = [
     "energy",
 ]
 
+[company.news_release]
+source = ["none"]
+verified = 2026-12-06
+
 [[company]]
 id = "grengine"
 name = "Grengine"
@@ -1930,6 +2191,7 @@ beats = [
 ]
 
 [company.news_release]
+source = ["site"]
 url = "https://grengine.com/news/"
 
 [[company]]
@@ -1940,6 +2202,7 @@ beats = [
 ]
 
 [company.news_release]
+source = ["site"]
 url = "https://stellarex.energy/"
 
 [[company]]
@@ -1955,6 +2218,7 @@ tools = [
 ]
 
 [company.news_release]
+source = ["site"]
 sector = "Ottawa / Research"
 terms = [
     "Invest Ottawa",
@@ -2039,6 +2303,9 @@ tools = [
 ]
 
 [company.news_release]
+source = ["globenewswire", "site"]
+verified = 2026-12-06
+note = "Port authority newsroom not checked"
 terms = [
     "Vancouver Fraser Port",
     "Port Metro Vancouver",
@@ -2056,6 +2323,9 @@ tools = [
 ]
 
 [company.news_release]
+source = ["cnw"]
+cnw = "prince-rupert-port-authority"
+verified = 2026-12-06
 terms = [
     "Prince Rupert Port Authority",
 ]
@@ -2072,6 +2342,9 @@ tools = [
 ]
 
 [company.news_release]
+source = ["cnw"]
+cnw = "port-of-montreal"
+verified = 2026-12-06
 terms = [
     "Montreal Port Authority",
     "Administration portuaire de Montréal",
@@ -2089,6 +2362,8 @@ tools = [
 ]
 
 [company.news_release]
+source = ["none"]
+verified = 2026-12-06
 terms = [
     "Halifax Port Authority",
     "Port of Halifax",
@@ -2110,6 +2385,10 @@ searches = [
     { term = "GREYPOINT", type = "contains" },
 ]
 
+[company.news_release]
+source = ["none"]
+verified = 2026-12-06
+
 [[company]]
 id = "zero-point-cryogenics"
 name = "Zero Point Cryogenics"
@@ -2126,6 +2405,10 @@ searches = [
     { term = "ZERO POINT CRYOGENICS INC", type = "exact" },
 ]
 
+[company.news_release]
+source = ["none"]
+verified = 2026-12-06
+
 [[company]]
 id = "samdesk"
 name = "Samdesk"
@@ -2140,6 +2423,10 @@ match = [
 searches = [
     { term = "SAMDESK", type = "contains" },
 ]
+
+[company.news_release]
+source = ["none"]
+verified = 2026-12-06
 
 [[company]]
 id = "wuxly"
@@ -2156,6 +2443,10 @@ searches = [
     { term = "WUXLY", type = "contains" },
 ]
 
+[company.news_release]
+source = ["none"]
+verified = 2026-12-06
+
 [[company]]
 id = "sterling-energetics"
 name = "Sterling Energetics"
@@ -2171,6 +2462,11 @@ searches = [
     { term = "STERLING ENERGETICS INC.", type = "exact" },
     { term = "STERLING ENERGETICS INC", type = "exact" },
 ]
+
+[company.news_release]
+source = ["none"]
+verified = 2026-12-06
+note = "Very early-stage"
 
 [[company]]
 id = "galaxia-mission-systems"
@@ -2193,6 +2489,10 @@ searches = [
     { term = "GALAXIA", type = "contains" },
 ]
 
+[company.news_release]
+source = ["none"]
+verified = 2026-12-06
+
 [[company]]
 id = "sentinel-rd"
 name = "Sentinel R&D"
@@ -2207,6 +2507,10 @@ match = [
 searches = [
     { term = "Sentinel R&D", type = "contains" },
 ]
+
+[company.news_release]
+source = ["none"]
+verified = 2026-12-06
 
 [[company]]
 id = "convergence-design"
@@ -2225,6 +2529,10 @@ searches = [
     { term = "CONVERGENCE DESIGN", type = "contains" },
 ]
 
+[company.news_release]
+source = ["none"]
+verified = 2026-12-06
+
 [[company]]
 id = "reaction-dynamics"
 name = "Reaction Dynamics"
@@ -2239,6 +2547,10 @@ match = [
 searches = [
     { term = "Reaction Dynamics", type = "contains" },
 ]
+
+[company.news_release]
+source = ["none"]
+verified = 2026-12-06
 
 [[company]]
 id = "roshel"
@@ -2255,6 +2567,11 @@ searches = [
     { term = "ROSHEL", type = "contains" },
 ]
 
+[company.news_release]
+source = ["site"]
+verified = 2026-12-06
+note = "roshel.com"
+
 [[company]]
 id = "arcanus"
 name = "Arcanus Aerial Systems"
@@ -2270,6 +2587,11 @@ searches = [
     { term = "ARCANUS", type = "contains" },
 ]
 
+[company.news_release]
+source = ["cnw"]
+verified = 2026-12-06
+note = "Sporadic CNW releases; slug not found"
+
 [[company]]
 id = "biossil"
 name = "Biossil"
@@ -2284,6 +2606,10 @@ match = [
 searches = [
     { term = "BIOSSIL", type = "contains" },
 ]
+
+[company.news_release]
+source = ["none"]
+verified = 2026-12-06
 
 [[company]]
 id = "marconi"
@@ -2303,6 +2629,11 @@ search = [
     "Marconi defence Canada",
 ]
 
+[company.news_release]
+source = ["cnw"]
+cnw = "marconi-technologies"
+verified = 2026-12-06
+
 [[company]]
 id = "1password"
 name = "1Password"
@@ -2320,6 +2651,10 @@ searches = [
     { term = "AGILEBITS", type = "contains" },
 ]
 
+[company.news_release]
+source = ["businesswire"]
+verified = 2026-12-06
+
 [[company]]
 id = "pointclickcare"
 name = "PointClickCare"
@@ -2334,6 +2669,12 @@ match = [
 searches = [
     { term = "POINTCLICKCARE", type = "contains" },
 ]
+
+[company.news_release]
+source = ["prnewswire", "cnw"]
+cnw = "pointclickcare"
+verified = 2026-12-06
+note = "Mostly PR Newswire US; some CNW copies"
 
 [[company]]
 id = "applyboard"
@@ -2350,6 +2691,10 @@ searches = [
     { term = "APPLYBOARD", type = "contains" },
 ]
 
+[company.news_release]
+source = ["globenewswire", "einpresswire"]
+verified = 2026-12-06
+
 [[company]]
 id = "trulioo"
 name = "Trulioo"
@@ -2364,3 +2709,8 @@ match = [
 searches = [
     { term = "TRULIOO", type = "contains" },
 ]
+
+[company.news_release]
+source = ["businesswire"]
+verified = 2026-12-06
+

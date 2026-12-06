@@ -47,6 +47,7 @@ Reference doc for building/editing any tool in the beat-monitoring suite. Point 
 
 - Single source of truth: `david-reevely/beat-companies` (public repo), `companies.toml`.
 - Consumed via the `beat_companies` Python package, `for_tool("contracts"|"news_release"|"google_news"|"courts")`.
+- Every news_release company records its release channel in `[company.news_release] source` (plus `cnw` slug and `verified` date). `python -m beat_companies.check` lists gaps; see README "Adding a company later".
 - Pi tools install it with `pip install -e` (editable); a 6:55 AM weekday `git pull` cron keeps it current.
 - Deliberate exceptions: the insolvency monitor and the lobbying digest do **not** use this roster.
 
