@@ -143,6 +143,7 @@ searches = [
 [company.news_release]
 source = ["site"]
 verified = 2026-12-06
+feed = "https://news.microsoft.com/source/canada/feed/"
 note = "news.microsoft.com/en-ca"
 
 [[company]]
@@ -179,7 +180,8 @@ canada_gate = true
 [company.news_release]
 source = ["site"]
 verified = 2026-12-06
-note = "gdmissionsystems.ca/newsroom; gdlscanada.com"
+feed = "https://www.gdlscanada.com/feed/"
+note = "Feed is Land Systems-Canada only; gdmissionsystems.ca/newsroom is undated (unusable)"
 terms = [
     "General Dynamics Canada",
     "General Dynamics Mission Systems Canada",
@@ -445,7 +447,8 @@ match = [
 [company.news_release]
 source = ["site"]
 verified = 2026-12-06
-note = "saab.com (Sweden); Canada news mostly via GoC"
+url = "https://www.saab.com/newsroom/press-releases"
+note = "Global Saab releases (dated); the filter keeps Canada-relevant ones"
 display = "Saab Canada"
 terms = [
     "Saab Canada",
@@ -721,7 +724,8 @@ match = [
 [company.news_release]
 source = ["site"]
 verified = 2026-12-06
-note = "UK parent / ADS member news"
+url = "https://marshall-landsystems.com/news/"
+note = "UK parent news page (dated); not Canada-specific"
 terms = [
     "Marshall Land Systems",
     "Marshall Canada",
@@ -802,6 +806,7 @@ match = [
 [company.news_release]
 source = ["businesswire", "site"]
 verified = 2026-12-06
+feed = "https://info.westinghousenuclear.com/en-ca/news-insights/rss.xml"
 note = "info.westinghousenuclear.com/en-ca/news-insights"
 terms = [
     "Westinghouse Electric Canada",
@@ -863,6 +868,7 @@ match = [
 [company.news_release]
 source = ["site", "globenewswire"]
 verified = 2026-12-06
+feed = "https://www.aecl.ca/feed/"
 note = "aecl.ca/news; big announcements via GNW"
 terms = [
     "Atomic Energy of Canada",
@@ -1707,6 +1713,7 @@ searches = [
 [company.news_release]
 source = ["site"]
 verified = 2026-12-06
+feed = "https://kepler.space/feed/"
 note = "kepler.space"
 
 [[company]]
@@ -2572,6 +2579,7 @@ searches = [
 [company.news_release]
 source = ["site"]
 verified = 2026-12-06
+feed = "https://roshel.com/feed/"
 note = "roshel.com"
 
 [[company]]
