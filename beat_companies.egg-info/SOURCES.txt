@@ -1,0 +1,7 @@
+README.md
+pyproject.toml
+beat_companies/__init__.py
+beat_companies.egg-info/PKG-INFO
+beat_companies.egg-info/SOURCES.txt
+beat_companies.egg-info/dependency_links.txt
+beat_companies.egg-info/top_level.txt

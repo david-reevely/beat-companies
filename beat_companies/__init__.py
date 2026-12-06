@@ -93,7 +93,7 @@ def check(today=None) -> dict[str, list[str]]:
     Returns {problem: [company names]} for:
       no_source        - source not set (unchecked; may be unmonitored)
       bad_source       - unknown source value
-      site_no_url      - source "site" but no url/feed to fetch
+      site_no_url      - source "site" but no url, feed or site_search
       cnw_no_slug      - source "cnw" but no cnw slug
       none_unwatched   - source "none" and not in google_news: nothing watches it
       stale            - verified more than STALE_DAYS ago
@@ -115,7 +115,7 @@ def check(today=None) -> dict[str, list[str]]:
             continue
         if any(s not in SOURCES for s in src):
             probs["bad_source"].append(name)
-        if "site" in src and not (nr.get("url") or nr.get("feed")):
+        if "site" in src and not (nr.get("url") or nr.get("feed") or nr.get("site_search")):
             probs["site_no_url"].append(name)
         if "cnw" in src and not nr.get("cnw"):
             probs["cnw_no_slug"].append(name)
@@ -192,6 +192,8 @@ def for_tool(tool: str) -> list[dict]:
                 rec["cnw"] = nr["cnw"]
             if "verified" in nr:
                 rec["verified"] = str(nr["verified"])
+            if "site_search" in nr:
+                rec["site_search"] = nr["site_search"]
             out.append(rec)
         _warn_once()
         return out

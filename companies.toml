@@ -57,6 +57,7 @@ searches = [
 
 [company.news_release]
 source = ["site"]
+site_search = "site:kyndryl.com Canada"
 verified = 2026-12-06
 note = "kyndryl.com/ca/en/about-us/news"
 
@@ -297,6 +298,7 @@ searches = [
 
 [company.news_release]
 source = ["site"]
+site_search = "site:shipsforcanada.ca"
 verified = 2026-12-06
 note = "shipsforcanada.ca/our-stories; jdirving.com newsroom"
 
@@ -419,6 +421,7 @@ match = [
 
 [company.news_release]
 source = ["site"]
+site_search = "site:news.lockheedmartin.com Canada"
 verified = 2026-12-06
 note = "lockheedmartin.com/en-ca; parent news.lockheedmartin.com"
 display = "Lockheed Martin Canada"
@@ -1364,6 +1367,7 @@ match = [
 
 [company.news_release]
 source = ["site"]
+site_search = "site:loblaw.ca Shoppers"
 verified = 2026-12-06
 note = "Loblaw newsroom (loblaw.ca); left CNW 2025-11"
 terms = [
@@ -1533,6 +1537,7 @@ beats = [
 
 [company.news_release]
 source = ["site"]
+site_search = "site:iristel.com"
 verified = 2026-12-06
 note = "iristel.com/news"
 terms = [
@@ -1750,6 +1755,7 @@ match = [
 
 [company.news_release]
 source = ["site"]
+site_search = "site:maritimelaunch.com"
 verified = 2026-12-06
 note = "maritimelaunch.com/news; wire unclear"
 display = "Maritime Launch"
@@ -1820,6 +1826,7 @@ searches = [
 
 [company.news_release]
 source = ["site"]
+site_search = "site:telesat.com"
 verified = 2026-12-06
 note = "telesat.com/press; wire unclear"
 
@@ -2072,6 +2079,7 @@ searches = [
 
 [company.news_release]
 source = ["site"]
+site_search = "site:aircanada.com"
 verified = 2026-12-06
 note = "aircanada.com/media; left CNW 2025-10"
 
@@ -2164,6 +2172,7 @@ match = [
 
 [company.news_release]
 source = ["site"]
+site_search = "site:bchydro.com"
 verified = 2026-12-06
 note = "bchydro.com/news/press_centre/news_releases"
 terms = [
@@ -2313,6 +2322,7 @@ tools = [
 
 [company.news_release]
 source = ["globenewswire", "site"]
+site_search = "site:portvancouver.com"
 verified = 2026-12-06
 note = "Port authority newsroom not checked"
 terms = [

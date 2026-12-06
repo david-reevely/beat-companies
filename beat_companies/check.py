@@ -8,7 +8,7 @@ LABELS = {
     "no_source": "No source set (unchecked, may be unmonitored)",
     "none_unwatched": "source = none but not in google_news (nothing watches these)",
     "bad_source": "Unknown source value",
-    "site_no_url": "source includes site but no url/feed",
+    "site_no_url": "source includes site but no url, feed or site_search",
     "cnw_no_slug": "source includes cnw but no cnw slug",
     "stale": f"Verified more than {STALE_DAYS} days ago",
     "never_verified": "Source set but never verified",

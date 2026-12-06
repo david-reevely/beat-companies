@@ -78,7 +78,11 @@ see it:
     note     = "optional free text"
 
 `source` values: `cnw`, `globenewswire`, `businesswire`, `prnewswire`,
-`newsfile`, `einpresswire`, `site` (needs `url` or `feed`), and `none`.
+`newsfile`, `einpresswire`, `site` (needs `url`, `feed` or `site_search`), and
+`none`. Use `url` for a newsroom page that shows dates, `feed` for RSS. Where
+neither works (undated or blocked pages), `site_search` is a Google News query
+the tool runs instead, e.g. `site_search = "site:aircanada.com"` or
+`"site:kyndryl.com Canada"`.
 `none` is a deliberate verdict: the company issues no releases, so
 google_news mentions are its coverage. A missing `source` means nobody has
 checked it.

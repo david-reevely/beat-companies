@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: beat-companies
+Version: 1.0.0
+Summary: Master company roster for David Reevely's beat-monitoring tools
+Requires-Python: >=3.11
