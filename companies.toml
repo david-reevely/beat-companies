@@ -2670,6 +2670,14 @@ match = [
     "Marconi",
 ]
 
+# A bare "Marconi" courts search only finds people named Marconi and Villa
+# Marconi Long Term Care Centre. The whole phrase is required (the monitor
+# filters for it), so this catches the company under any legal suffix.
+[company.courts]
+searches = [
+    { term = "MARCONI TECHNOLOGIES", type = "contains" },
+]
+
 [company.google_news]
 search = [
     "Marconi Canada military communications",
