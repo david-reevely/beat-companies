@@ -151,7 +151,11 @@ def _warn_once() -> None:
 
 def for_tool(tool: str) -> list[dict]:
     if tool == "contracts":
-        return [{"name": c["name"], "match": c["match"]}
+        # [company.contracts] match overrides the default list. Vendor legal
+        # names often differ from the brand (MDA Systems Ltd., Kraken Robotic
+        # Systems), so contracts can need terms the news tools shouldn't search.
+        return [{"name": c["name"],
+                 "match": c.get("contracts", {}).get("match", c["match"])}
                 for c in companies() if _in(tool, c)]
 
     if tool == "google_news":

@@ -259,6 +259,12 @@ searches = [
     { term = "KRAKEN", type = "contains" },
 ]
 
+[company.contracts]
+# Catches Kraken Robotics and Kraken Robotic Systems Inc.
+match = [
+    "Kraken Robotic",
+]
+
 [[company]]
 id = "seaspan"
 name = "Seaspan"
@@ -334,6 +340,14 @@ search = [
 [company.courts]
 searches = [
     { term = "DAVIE", type = "contains" },
+]
+
+[company.contracts]
+# Davie Autonomous Inc. holds a Defence Drone Initiative arrangement
+match = [
+    "Davie Shipbuilding",
+    "Chantier Davie",
+    "Davie Autonomous",
 ]
 
 [[company]]
@@ -589,6 +603,14 @@ search = [
 searches = [
     { term = "CAE INC.", type = "exact" },
     { term = "SKYALYNE", type = "contains" },
+]
+
+[company.contracts]
+# Some awards list the vendor as bare CAE
+match = [
+    "CAE Inc",
+    "SkyAlyne",
+    "CAE",
 ]
 
 [[company]]
@@ -1699,6 +1721,15 @@ source = ["cnw"]
 cnw = "mda-space"
 verified = 2026-12-06
 
+[company.contracts]
+# Vendor legal names: MDA Systems Ltd., MDA Geospatial Services Inc.
+match = [
+    "MDA Space",
+    "MDA Ltd",
+    "MDA Systems",
+    "MDA Geospatial",
+]
+
 [[company]]
 id = "canadensys"
 name = "Canadensys"
@@ -1739,6 +1770,12 @@ source = ["site"]
 verified = 2026-12-06
 feed = "https://kepler.space/feed/"
 note = "kepler.space"
+
+[company.contracts]
+# CanadaBuys has misspelled it (Kepler Communicatons)
+match = [
+    "Kepler",
+]
 
 [[company]]
 id = "mission-control"

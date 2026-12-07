@@ -19,7 +19,8 @@ party names, news headlines), so each keeps its own match basis. What's shared
 is the roster and the per-company attributes.
 
 `for_tool(name)` returns the shape that tool already consumes:
-- `for_tool("contracts")`    -> {name, match}
+- `for_tool("contracts")`    -> {name, match} (`[company.contracts] match`
+  overrides the default, for vendor legal names like MDA Systems Ltd.)
 - `for_tool("news_release")` -> {name, sector, color, terms, url?, feed?}
 - `for_tool("google_news")`  -> {name, search, canada_gate}
 - `for_tool("courts")`       -> {name, searches:[{term, type}]}
