@@ -6,7 +6,7 @@ Reference doc for building/editing any tool in the beat-monitoring suite. Point 
 
 - **Raspberry Pi 5** (`raspberrypi`, user `davidreevely`) — primary home for scheduled tools. Accessed via Raspberry Pi Connect browser shell. Python 3.13, timezone `America/Toronto`.
 - **Mac (MacBook Air)** — used for a few remaining launchd jobs and local CLI tools. Always use `/opt/homebrew/bin/python3` (Homebrew Python), never `/usr/bin/python3`. All launchd plists must point to the Homebrew binary.
-- **GitHub Actions** — used for a few tools that don't need Pi-local state (lobbying digest, Court-checker, IPO watcher).
+- **GitHub Actions** — committee-watcher still runs its workflows there, but the Pi's cron starts them (`scripts/dispatch.sh`), because GitHub's own scheduler delays runs by hours and sometimes drops them. The lobbying digest, IPO watcher and Court-checker all run from Pi cron now; Court-checker (moved Dec. 7, 2026) keeps a manual-only workflow as a backup for when the Pi is down.
 
 ## Repo / folder layout
 
@@ -63,6 +63,7 @@ Reference doc for building/editing any tool in the beat-monitoring suite. Point 
 
 - **Heredoc truncation**: pasting scripts into the Pi's browser shell via heredoc drops the final newline, merging the last line with the closing `PYEOF` marker. Always verify with `py_compile` after pasting; fix manually (`nano`) if it breaks.
 - Ontario courts API has a 10,000-result cap — use exact-match searches for common/multinational company names to stay under it.
+- Ontario courts API pagination is unstable at small page sizes (at 25 per page it repeats some rows and skips others). Request 500 per page; 1,000 and up return HTTP 500.
 - Parliamentary recess handling: detect when `latest-sitting` resolves to Journals instead of the expected sitting page.
 
 ## Working style / process
@@ -70,8 +71,8 @@ Reference doc for building/editing any tool in the beat-monitoring suite. Point 
 - Verify page/API structure via Terminal commands *before* any code gets written — especially where sandbox network restrictions might hide a problem until deploy.
 - Confirm full requirements before writing any script expected to exceed ~100 lines.
 - Dry-run previews before any live write (emails sent, sheet writes, file pushes).
-- Prefer one canonical version of shared assets (e.g. Ontario courts monitor's `signup.html`) and edit forward from it rather than letting forks drift.
+- Prefer one canonical version of shared assets (e.g. the Ontario courts monitor's watchlist page, `apps-script/watchlist-page/` in Court-checker, which replaced the old `signup.html` form) and edit forward from it rather than letting forks drift.
 
 ## Colleague-facing tools
 
-- Where a tool is shared with colleagues (Court-checker's per-user `.toml` watchlists, the ATIP Apps Script's `REQUESTOR_MAP`), keep per-user state fully isolated — independent config blocks or per-user row/column keys, never shared mutable state.
+- Where a tool is shared with colleagues (Court-checker's per-reporter rows in the watchlist Sheet and per-reporter cache keys, the ATIP Apps Script's `REQUESTOR_MAP`), keep per-user state fully isolated — independent config blocks or per-user row/column keys, never shared mutable state.
