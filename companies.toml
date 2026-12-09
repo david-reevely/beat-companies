@@ -49,6 +49,7 @@ name = "Kyndryl"
 beats = [
     "cybersecurity",
 ]
+canada_gate = true
 
 [company.courts]
 searches = [
@@ -1022,31 +1023,6 @@ search = [
 [company.courts]
 searches = [
     { term = "MOLTEX", type = "contains" },
-]
-
-[[company]]
-id = "terrestrial-energy"
-name = "Terrestrial Energy"
-beats = [
-    "nuclear",
-]
-match = [
-    "Terrestrial Energy",
-]
-
-[company.news_release]
-source = ["businesswire", "globenewswire"]
-verified = 2026-12-06
-note = "Moved GNW to BW around May 2026; US dateline"
-terms = [
-    "Terrestrial Energy",
-    "IMSR",
-]
-
-[company.courts]
-searches = [
-    { term = "TERRESTRIAL ENERGY INC.", type = "exact" },
-    { term = "TERRESTRIAL ENERGY INC", type = "exact" },
 ]
 
 [[company]]
