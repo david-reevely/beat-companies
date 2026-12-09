@@ -87,6 +87,22 @@ def _source_list(nr: dict) -> list[str]:
     return [s] if isinstance(s, str) else list(s)
 
 
+def _as_date(v):
+    """A verified value as a date: TOML date, datetime, or "YYYY-MM-DD" text.
+    None when missing or unreadable."""
+    import datetime as _dt
+    if isinstance(v, _dt.datetime):
+        return v.date()
+    if isinstance(v, _dt.date):
+        return v
+    if isinstance(v, str):
+        try:
+            return _dt.date.fromisoformat(v.strip())
+        except ValueError:
+            return None
+    return None
+
+
 def check(today=None) -> dict[str, list[str]]:
     """Audit news_release source coverage. Never raises.
 
@@ -97,7 +113,8 @@ def check(today=None) -> dict[str, list[str]]:
       cnw_no_slug      - source "cnw" but no cnw slug
       none_unwatched   - source "none" and not in google_news: nothing watches it
       stale            - verified more than STALE_DAYS ago
-      never_verified   - source set but no verified date
+      never_verified   - source set but no verified date (or one that
+                         isn't a date: write verified = 2026-12-06, unquoted)
     """
     import datetime as _dt
     today = today or _dt.date.today()
@@ -121,7 +138,7 @@ def check(today=None) -> dict[str, list[str]]:
             probs["cnw_no_slug"].append(name)
         if "none" in src and not _in("google_news", c):
             probs["none_unwatched"].append(name)
-        v = nr.get("verified")
+        v = _as_date(nr.get("verified"))
         if v is None:
             probs["never_verified"].append(name)
         elif (today - v).days > STALE_DAYS:
@@ -138,7 +155,13 @@ def _warn_once() -> None:
     if _warned:
         return
     _warned = True
-    p = check()
+    try:
+        p = check()
+    except Exception as e:  # a roster typo must never stop a consuming tool
+        import sys
+        print(f"beat_companies: coverage check failed ({e!r}); "
+              "run: python -m beat_companies.check", file=sys.stderr)
+        return
     parts = [f"{len(p[k])} {label}" for k, label in (
         ("no_source", "with no source"),
         ("none_unwatched", "with source=none and no google_news"),
@@ -195,7 +218,7 @@ def for_tool(tool: str) -> list[dict]:
             if "cnw" in nr:
                 rec["cnw"] = nr["cnw"]
             if "verified" in nr:
-                rec["verified"] = str(nr["verified"])
+                rec["verified"] = str(nr["verified"])  # str() is safe for any type
             if "site_search" in nr:
                 rec["site_search"] = nr["site_search"]
             out.append(rec)
