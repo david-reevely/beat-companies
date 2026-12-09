@@ -39,7 +39,7 @@ Reference doc for building/editing any tool in the beat-monitoring suite. Point 
 
 ## Relevance filtering
 
-- Claude API (currently `claude-sonnet-4-6` in most active tools) is the standard way to filter noisy feeds against David's actual beat, rather than hand-rolled keyword logic alone.
+- Claude API (currently `claude-sonnet-5-5` in most active tools) is the standard way to filter noisy feeds against David's actual beat, rather than hand-rolled keyword logic alone.
 - Structured/tool-use output is preferred over free-text + regex JSON parsing where the model needs to return structured data (e.g. contracts monitor) — eliminates parse failures.
 - Batch API calls where possible (e.g. parliamentary written questions monitor) rather than one call per item.
 
